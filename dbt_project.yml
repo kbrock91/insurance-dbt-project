@@ -12,6 +12,10 @@ test-paths: ["tests"]
 
 models:
   insurance_dbt:
+    +materialized: table
+    +state:
+      compare_selected_columns: true
+      evaluate_volatile_sql: false
     +persist_docs:
       relation: true
       columns: true

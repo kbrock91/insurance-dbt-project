@@ -1,5 +1,5 @@
 with claims as (
-  select * from {{ ref('stg_claims') }}
+  select claim_id, policy_id, report_date, incident_date, claim_status, claim_cause, loss_amount, unused_column from {{ ref('stg_claims') }}
 ),
 payouts as (
   select claim_id, sum(payout_amount) as total_payout_amount
@@ -19,6 +19,8 @@ joined as (
      coalesce(c.loss_amount, 0) - coalesce(p.total_payout_amount, 0) as outstanding_amount
   from claims c
   left join payouts p on c.claim_id = p.claim_id
+  where c.unused_column is not null
+
 )
 select * from joined
 
