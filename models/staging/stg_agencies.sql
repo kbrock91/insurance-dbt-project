@@ -8,7 +8,8 @@ renamed as (
     trim(region) as region,
     lower(trim(email)) as email,
     trim(phone) as phone,
-    initcap(trim(channel_type)) as channel_type
+    initcap(trim(channel_type)) as channel_type,
+    '{{ invocation_id }}' as inv_id
   from source
 )
 select * from renamed

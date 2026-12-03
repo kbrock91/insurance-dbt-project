@@ -15,6 +15,8 @@ models:
     +persist_docs:
       relation: true
       columns: true
+    +state:
+      evaluate_volatile_sql: true
     staging:
       +materialized: view
     marts:
