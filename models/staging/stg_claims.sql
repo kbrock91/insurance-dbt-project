@@ -3,6 +3,7 @@ with source as (
 ),
 typed as (
   select
+    current_timestamp() as load_date,
     cast(claim_key as varchar) as claim_key,
     cast(policy_key as varchar) as policy_id,
     cast(report_date as date) as report_date,
