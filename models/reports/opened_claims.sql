@@ -14,7 +14,8 @@ with recent_open_claims as (
     claim_cause,
     loss_amount,
     total_payout_amount,
-    outstanding_amount
+    outstanding_amount, 
+    'new' as new
   from {{ ref('fct_claims') }}
   where is_open = true
     and report_date >= dateadd(day, -30, current_date())
